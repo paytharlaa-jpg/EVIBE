@@ -180,15 +180,15 @@ main {
 .pr-title {
   font-family: var(--font-display);
   font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 .display {
-  font-size: clamp(2.9rem, 7.2vw, 7.4rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.85rem);
 }
 .display-sm {
-  font-size: clamp(2.2rem, 4.6vw, 4.6rem);
-  line-height: 0.98;
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+  line-height: 1.08;
 }
 em {
   font-family: var(--font-body);
@@ -836,9 +836,9 @@ html[data-theme='light'] .nav:not(.is-open) .logo-light {
   position: relative;
 }
 .hero-title {
-  font-size: clamp(3.6rem, 10.4vw, 11.5rem);
-  line-height: 0.86;
-  max-width: 9ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.0;
+  max-width: 11ch;
 }
 .hero-title .line {
   padding-bottom: 0.1em;
@@ -1809,8 +1809,8 @@ html[data-theme='light'] .nav:not(.is-open) .logo-light {
   max-width: 56%;
 }
 .ct-title {
-  font-size: clamp(3.4rem, 9vw, 9.6rem);
-  line-height: 0.88;
+  font-size: clamp(2.3rem, 4.8vw, 4.4rem);
+  line-height: 1.02;
 }
 .ct-title .line:last-child .line-in {
   color: var(--teal);
@@ -2144,7 +2144,7 @@ html[data-theme='light'] .nav:not(.is-open) .logo-light {
     margin-top: 22px;
   }
   .hero-title {
-    font-size: clamp(3.4rem, 17vw, 5.4rem);
+    font-size: clamp(2.1rem, 8.5vw, 3.1rem);
   }
   .hero-sub {
     font-size: 0.98rem;
@@ -2288,7 +2288,7 @@ html[data-theme='light'] .nav:not(.is-open) .logo-light {
     max-width: none;
   }
   .ct-title {
-    font-size: clamp(3.2rem, 16vw, 4.6rem);
+    font-size: clamp(2.1rem, 8.5vw, 3.1rem);
   }
   .ct-form {
     grid-template-columns: 1fr;

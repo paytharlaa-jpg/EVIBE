@@ -26,7 +26,7 @@ export const pages = [
   { path: '/services', label: 'Solutions', title: 'EV Charging Solutions | Communities, Hotels, Commercial, Highway, Fleet | EVIBE', desc: 'Charging solutions designed around your location: gated communities, hotels, commercial premises, highway hubs, fleet & logistics and EVIBE experience destinations.' },
   { path: '/franchise', label: 'Franchise', title: 'EVIBE Franchise Opportunities | Starter, Signature, Flagship', desc: 'Choose your EVIBE. Three franchise formats configured around investment capacity, land availability and local market requirements.' },
   { path: '/iq', label: 'EVIBE IQ', title: 'EVIBE IQ | Find the Right Location for EV Charging', desc: 'EVIBE IQ helps identify and assess promising locations for EV charging infrastructure, so better site decisions start with better location insights.' },
-  { path: '/pay-and-charge', label: 'Pay & Charge', title: 'Charge on WhatsApp · Payment Process | EVIBE Digital Charging', desc: 'No app. No hassle. Just charge. Scan, pay and charge through WhatsApp in seven simple steps, with any unused balance refunded to your original payment account.' },
+  { path: '/pay-and-charge', label: 'Digital CMS', title: 'Digital CMS · EVIBE Digital Charging & CSMS', desc: 'No app. No hassle. Just charge. Scan, pay and charge through WhatsApp and EVIBE CSMS in seven simple steps, with any unused balance refunded to your original payment account.' },
   { path: '/partner', label: 'Partner With Us', title: 'Partner With EVIBE | Landowners & Business Partnerships', desc: 'Have a location with potential? Partner with EVIBE to explore EV charging solutions and EVIBE experience destinations on your property.' },
   { path: '/gallery', label: 'Gallery', title: 'Gallery | EVIBE EV Charging', desc: 'Charging solutions, hubs and electric experiences by EVIBE.' },
   { path: '/faq', label: 'FAQ', title: 'FAQ | EVIBE EV Charging Ecosystem', desc: 'Answers about EVIBE charging solutions, deployment, technology, franchise formats and landowner partnerships.' },
@@ -255,12 +255,12 @@ export const dc = {
   note: 'These are capacity categories, not a recommendation for any particular site. Actual charger output may be limited by vehicle acceptance, connector ratings, battery state, temperature, charger design and dynamic power sharing. A 240 kW unit does not guarantee every connected vehicle receives 240 kW simultaneously. Final configuration requires site-specific demand analysis, charger technical review, utility confirmation and electrical engineering approval. Forecasts are estimates, not guarantees of utilization or returns.',
 };
 
-// ── Payment process · EVIBE Digital Charging (WhatsApp) ──────
+// ── Payment process · EVIBE Digital CMS (WhatsApp & CSMS) ──────
 export const payment = {
-  kicker: 'EVIBE Digital Charging',
-  eyebrow: 'The EVIBE digital experience',
+  kicker: 'Digital CMS · EVIBE Digital',
+  eyebrow: 'Connected charging management & customer journey',
   title: ['No app. No hassle.', 'Just charge.'],
-  body: 'Scan. Pay. Charge. All through WhatsApp. A simple, guided charging journey, with unused balance refunded to your original payment account.',
+  body: 'Scan. Pay. Charge. All through WhatsApp and EVIBE Digital CMS. A simple, guided charging journey with real-time CSMS monitoring and unused balance refunded to your original payment account.',
   perks: ['Quick & Easy', 'Secure Payments', 'Real-Time Updates', 'Unused Balance Refund'],
   flow: {
     title: 'Your charging journey, step by step.',
@@ -529,3 +529,142 @@ export const hero = { primary: 'Explore Solutions', secondary: 'Partner With Us'
 export const about = { pillars: [] };
 export const impact = values;
 export const manifesto = intro.body;
+
+// Header hover preview data (Apple-style mega preview)
+export const navPreviews = {
+  '/about': {
+    eyebrow: 'About EVIBE',
+    headline: 'A better experience for every electric journey.',
+    summary: 'Connecting charging infrastructure, digital management, deployment coordination and ongoing operational support under one brand.',
+    links: [
+      { label: 'Who we are & approach', to: '/about' },
+      { label: 'Four Ecosystem Pillars', to: '/about' },
+      { label: 'Technology & EVIBE CSMS', to: '/about#technology' },
+      { label: 'One Ecosystem Lifecycle', to: '/#ecosystem' },
+    ],
+    chips: ['EVIBE CHARGE', 'EVIBE DIGITAL', 'EVIBE DEPLOY', 'EVIBE CARE'],
+    stat: { k: '7 Stages', v: 'Discover to Support' },
+    visual: 'ecosystem',
+    img: 'charge-07',
+  },
+  '/services': {
+    eyebrow: 'EVIBE Solutions & DC Design',
+    headline: 'Charging solutions designed around your location.',
+    summary: 'From gated communities, hotels, corporate parks and highway hubs to fleet depots and EVIBE experience destinations.',
+    links: [
+      { label: 'Gated Communities & Apartments', to: '/services#svc-communities' },
+      { label: 'Hotels & Commercial Premises', to: '/services#svc-hotels' },
+      { label: 'Highway & Fleet Charging', to: '/services#svc-highway' },
+      { label: 'EVIBE DC Design (60–240 kW)', to: '/services#dc' },
+    ],
+    chips: ['60 kW', '120 kW', '180 kW', '240 kW'],
+    stat: { k: '6 Settings', v: 'Demand-led DC sizing' },
+    visual: 'formats',
+    img: 'charge-04',
+  },
+  '/franchise': {
+    eyebrow: 'EVIBE Franchise Opportunities',
+    headline: 'Build the next electric experience destination.',
+    summary: 'Starter, Signature and Flagship formats combining DC fast charging with café, dining, lounges and digital convenience.',
+    links: [
+      { label: 'EVIBE Starter (Compact)', to: '/franchise#starter' },
+      { label: 'EVIBE Signature (Experience)', to: '/franchise#signature' },
+      { label: 'EVIBE Flagship (Premium)', to: '/franchise#flagship' },
+      { label: 'FOFO · FOCO · COCO Models', to: '/franchise#enquiry' },
+    ],
+    chips: ['EVIBE Starter', 'EVIBE Signature', 'EVIBE Flagship'],
+    stat: { k: '3 Formats', v: 'FOFO · FOCO · COCO' },
+    visual: 'franchise',
+    img: 'charge-06',
+  },
+  '/iq': {
+    eyebrow: 'Location Intelligence',
+    headline: 'Find the right location. Power the right opportunity.',
+    summary: 'Property discovery, road access evaluation, surrounding activity and infrastructure readiness insights before you invest.',
+    links: [
+      { label: 'Discover · Evaluate · Expand', to: '/iq' },
+      { label: 'Six Site Assessment Factors', to: '/iq' },
+      { label: 'Use Cases & Outputs', to: '/iq' },
+      { label: 'Request a Site Review', to: '/iq#iq-enquiry' },
+    ],
+    chips: ['Property Details', 'Road Access', 'Grid Readiness'],
+    stat: { k: 'EVIBE IQ', v: 'Site Intelligence' },
+    visual: 'radar',
+    img: 'charge-02',
+  },
+  '/pay-and-charge': {
+    eyebrow: 'Digital CMS & WhatsApp Charging',
+    headline: 'No app. No hassle. Just charge.',
+    summary: 'QR-led access, WhatsApp interactions, CSMS charger monitoring and automatic refund of unused charging balance.',
+    links: [
+      { label: '7-Step WhatsApp Journey', to: '/pay-and-charge#journey' },
+      { label: 'EVIBE CSMS Monitoring', to: '/about#technology' },
+      { label: 'Instant Balance Refund', to: '/pay-and-charge' },
+      { label: 'Ask on WhatsApp', to: '/contact' },
+    ],
+    chips: ['QR Scan', 'WhatsApp Flow', 'CSMS Live', 'Auto Refund'],
+    stat: { k: 'Zero App', v: '7-Step Digital Flow' },
+    visual: 'cms',
+    img: 'charge-08',
+  },
+  '/partner': {
+    eyebrow: 'Landowners & Partners',
+    headline: 'Turn your property into a mobility opportunity.',
+    summary: 'Collaborate with EVIBE as a landowner, site host, or manufacturing and execution partner across India.',
+    links: [
+      { label: 'Landowner Partnerships', to: '/partner' },
+      { label: 'Site Hosts (Hotels & Retail)', to: '/partner' },
+      { label: 'Technology & EPC Partners', to: '/partner' },
+      { label: 'Submit Property Details', to: '/partner#enquiry' },
+    ],
+    chips: ['Landowners', 'Site Hosts', 'EPC & Tech'],
+    stat: { k: 'Turnkey', v: 'End-to-End Coordination' },
+    visual: 'partner',
+    img: 'charge-09',
+  },
+  '/gallery': {
+    eyebrow: 'EVIBE Showcase',
+    headline: 'Where the electric charge happens.',
+    summary: 'Explore highway fast-charging hubs, commercial parking installations, community bays and fleet depots.',
+    links: [
+      { label: 'All Installations', to: '/gallery' },
+      { label: 'Highway & Public Hubs', to: '/gallery' },
+      { label: 'Commercial & Communities', to: '/gallery' },
+      { label: 'Fleet Depots', to: '/gallery' },
+    ],
+    chips: ['Highway Hubs', 'Commercial', 'Communities', 'Fleet'],
+    stat: { k: '9+ Views', v: 'Real EV Deployments' },
+    visual: 'gallery',
+    img: 'charge-01',
+  },
+  '/faq': {
+    eyebrow: 'Knowledge Base',
+    headline: 'Everything about the EVIBE ecosystem.',
+    summary: 'Clear answers on charging technology, EPC coordination, franchise formats, landowner eligibility and Digital CMS.',
+    links: [
+      { label: 'About EVIBE & Locations', to: '/faq' },
+      { label: 'DC Charging Technology', to: '/faq' },
+      { label: 'Franchise & Landowners', to: '/faq' },
+      { label: 'Digital Charging & CSMS', to: '/faq' },
+    ],
+    chips: ['Technology', 'Franchise', 'Landowners', 'Digital CMS'],
+    stat: { k: '8 Topics', v: 'Instant Answers' },
+    visual: 'faq',
+    img: 'charge-03',
+  },
+  '/contact': {
+    eyebrow: 'Connect With Us',
+    headline: 'Start a conversation with EVIBE.',
+    summary: 'Share your site, franchise goal or charging requirement. Our team connects directly via enquiry form, phone or WhatsApp.',
+    links: [
+      { label: 'Project & Site Enquiry', to: '/contact' },
+      { label: 'Franchise Discussion', to: '/franchise#enquiry' },
+      { label: 'Landowner Property Review', to: '/partner' },
+      { label: 'EVIBE IQ Assessment', to: '/iq#iq-enquiry' },
+    ],
+    chips: ['+91 99850 98373', 'WhatsApp', 'info@evibemobility.com'],
+    stat: { k: 'Direct', v: 'Fast Response Team' },
+    visual: 'contact',
+    img: 'charge-05',
+  },
+};

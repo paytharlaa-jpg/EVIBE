@@ -1,13 +1,12 @@
-import { useRef, useState } from 'react';
-import { ScrollTrigger, getLenis } from '../lib/scroll';
+import { useRef } from 'react';
+import { gsap } from '../lib/scroll';
 import { useGsap } from '../lib/useGsap';
-import { prefersReducedMotion, isMobileWidth } from '../lib/device';
+import { prefersReducedMotion } from '../lib/device';
 import { franchise } from '../content';
 import { TLink } from '../lib/transition';
 
-// Solutions page: the three EVIBE formats as illustrated night scenes
-// (lightweight SVG, no 3D). Desktop: pinned, scroll steps through the formats.
-// Phones: a simple stack.
+// Solutions page: the three EVIBE formats (Starter, Signature, Flagship) shown
+// together in one static section with subtle opening entrance effects.
 const T = franchise.tiers;
 const HEX = { teal: '#12DDC6', blue: '#2F8DFF', gold: '#E8B44C' };
 const NAME = { starter: 'EVIBE Starter', signature: 'EVIBE Signature', flagship: 'EVIBE Flagship' };
@@ -73,7 +72,6 @@ function Pavilion({ x, w, h = 120, c, signs = [] }) {
           </text>
         </g>
       ))}
-      {/* tables + guests silhouettes */}
       {Array.from({ length: Math.max(1, Math.floor(w / 110)) }, (_, i) => {
         const tx = x + 40 + i * 110;
         return (
@@ -109,7 +107,7 @@ function Art({ tier }) {
   return (
     <svg className="fv-svg" viewBox="0 100 800 330" role="img" aria-label={`Illustration of ${NAME[id]}`}>
       <defs>
-        <linearGradient id="fvSky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`fvSky-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#040b1c" />
           <stop offset="1" stopColor="#0b2a5a" />
         </linearGradient>
@@ -122,7 +120,7 @@ function Art({ tier }) {
           <stop offset="1" stopColor="#e4f6ff" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect y="100" width="800" height="360" fill="url(#fvSky)" />
+      <rect y="100" width="800" height="360" fill={`url(#fvSky-${id})`} />
       {Array.from({ length: 34 }, (_, i) => (
         <circle key={i} cx={(i * 211) % 800} cy={104 + ((i * 97) % 44)} r={i % 3 ? 1 : 1.6} fill="#bfe9ff" opacity="0.6" />
       ))}
@@ -190,113 +188,81 @@ function Art({ tier }) {
   );
 }
 
-function Info({ t, i }) {
-  return (
-    <div className="fv-info">
-      <p className="fv-kicker" style={{ color: HEX[t.color] }}>
-        0{i + 1} · {t.format}
-      </p>
-      <h3 className="fv-name">
-        EVIBE <span style={{ color: HEX[t.color] }}>{NAME[t.id].replace('EVIBE ', '')}</span>
-      </h3>
-      <p className="fv-tag">{t.tagline}</p>
-      <p className="fv-lead">{t.lead}</p>
-      <ul className="fv-feats">
-        {t.features.map((f) => (
-          <li key={f}>
-            <span style={{ color: HEX[t.color] }} aria-hidden="true">
-              ✓
-            </span>
-            {f}
-          </li>
-        ))}
-      </ul>
-      <TLink className="btn btn--ghost fv-cta" to={`/franchise#${t.id}`}>
-        <span className="btn-label">Explore {NAME[t.id]} →</span>
-      </TLink>
-    </div>
-  );
-}
-
 export default function FormatsVisual() {
   const root = useRef(null);
-  const [idx, setIdx] = useState(0);
-  const [stack] = useState(() => prefersReducedMotion() || isMobileWidth());
+
   useGsap(
     () => {
-      if (stack) return;
-      ScrollTrigger.create({
-        trigger: root.current,
-        start: 'top top',
-        end: 'bottom bottom',
-        onUpdate: (s) => {
-          setIdx(Math.min(2, Math.floor(s.progress * 3 * 0.999)));
-          root.current.style.setProperty('--fvp', s.progress.toFixed(3));
-        },
+      if (prefersReducedMotion()) return;
+      gsap.from('.fvs-head > *', {
+        y: 28,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.85,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: root.current, start: 'top 82%', once: true },
+      });
+      gsap.from('.fvs-card', {
+        y: 44,
+        scale: 0.97,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.95,
+        ease: 'expo.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: '.fvs-grid', start: 'top 84%', once: true },
       });
     },
     [],
     root,
   );
-  const jump = (i) => () => {
-    const el = root.current;
-    const y = el.offsetTop + (el.offsetHeight - window.innerHeight) * ((i + 0.5) / 3);
-    const l = getLenis();
-    l ? l.scrollTo(y, { duration: 1.2 }) : window.scrollTo({ top: y, behavior: 'smooth' });
-  };
-
-  const head = (
-    <header className="fv-head">
-      <p className="eyebrow">Three formats · one ecosystem</p>
-      <h2 className="display-sm">From a compact charging stop to the ultimate electric destination.</h2>
-    </header>
-  );
-
-  if (stack) {
-    return (
-      <section className="fv fv--stack section" data-theme="dark" aria-label="EVIBE formats">
-        <div className="wrap">
-          {head}
-          {T.map((t, i) => (
-            <article className={`fv-item fv--${t.color}`} key={t.id} id={`fmt-${t.id}`}>
-              <div className="fv-art">
-                <Art tier={t} />
-              </div>
-              <Info t={t} i={i} />
-            </article>
-          ))}
-        </div>
-      </section>
-    );
-  }
 
   return (
-    <section className="fv fv--pin" ref={root} data-theme="dark" aria-label="EVIBE formats">
-      <div className="fv-sticky">
-        <div className="wrap fv-grid">
-          <div className="fv-left">
-            {head}
-            <div className="fv-tabs" role="tablist" aria-label="Formats">
-              {T.map((t, i) => (
-                <button key={t.id} type="button" role="tab" aria-selected={i === idx} className={`fv-tab ${i === idx ? 'is-on' : ''}`} style={{ '--c': HEX[t.color] }} onClick={jump(i)}>
-                  <span>0{i + 1}</span> {NAME[t.id].replace('EVIBE ', '')}
-                </button>
-              ))}
-            </div>
-            <div className="fv-info-wrap" key={T[idx].id}>
-              <Info t={T[idx]} i={idx} />
-            </div>
-          </div>
-          <div className="fv-stage">
-            {T.map((t, i) => (
-              <div className={`fv-art ${i === idx ? 'is-on' : ''}`} key={t.id} aria-hidden={i !== idx}>
-                <Art tier={t} />
-              </div>
-            ))}
-            <div className="fv-progress" aria-hidden="true">
-              <i />
-            </div>
-          </div>
+    <section className="fvs section" ref={root} data-theme="dark" aria-label="EVIBE formats">
+      <div className="wrap">
+        <header className="fvs-head">
+          <p className="eyebrow">Three formats · one ecosystem</p>
+          <h2 className="display-sm">From a compact charging stop to the ultimate electric destination.</h2>
+          <p className="fvs-sub">
+            Three EVIBE experience destination formats configured around land availability, charging throughput and customer amenities.
+          </p>
+        </header>
+
+        <div className="fvs-grid">
+          {T.map((t, i) => {
+            const c = HEX[t.color];
+            return (
+              <article className={`fvs-card fvs-card--${t.color} card`} key={t.id} id={`fmt-${t.id}`}>
+                <div className="fvs-art">
+                  <Art tier={t} />
+                  <span className="fvs-badge" style={{ '--tc': c }}>
+                    0{i + 1} · {t.format}
+                  </span>
+                </div>
+                <div className="fvs-body">
+                  <h3 className="fv-name">
+                    EVIBE <span style={{ color: c }}>{NAME[t.id].replace('EVIBE ', '')}</span>
+                  </h3>
+                  <p className="fv-tag">{t.tagline}</p>
+                  <p className="fv-lead">{t.lead}</p>
+                  <ul className="fv-feats">
+                    {t.features.map((f) => (
+                      <li key={f}>
+                        <span style={{ color: c }} aria-hidden="true">
+                          ✓
+                        </span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <TLink className="btn btn--ghost fv-cta" to={`/franchise#${t.id}`}>
+                    <span className="btn-label">Explore {NAME[t.id]} →</span>
+                  </TLink>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ const scrollToEl = (el, offset = 0) => {
   l ? l.scrollTo(y, { duration: 1.4 }) : window.scrollTo(0, y);
 };
 
-// ── "Charge. Dine. Discover. Experience." ─────────────────────
+// ── "Charge. Dine. Discover. Experience." (static strip with subtle reveal) ──
 function Words() {
   const root = useRef(null);
   const words = [
@@ -31,32 +31,28 @@ function Words() {
   useGsap(
     () => {
       if (prefersReducedMotion()) return;
-      const items = gsap.utils.toArray('.fw-item', root.current);
-      ScrollTrigger.create({
-        trigger: root.current,
-        start: 'top top',
-        end: 'bottom bottom',
-        onUpdate: (s) => {
-          const k = Math.min(words.length - 1, Math.floor(s.progress * words.length * 0.999));
-          items.forEach((it, i) => {
-            it.classList.toggle('is-on', i <= k);
-            it.classList.toggle('is-now', i === k);
-          });
-        },
+      gsap.from('.fw-card', {
+        y: 36,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.9,
+        ease: 'expo.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: root.current, start: 'top 84%', once: true },
       });
     },
     [],
     root,
   );
   return (
-    <section className="fw" ref={root} data-theme="dark" aria-label="Charge. Dine. Discover. Experience.">
-      <div className="fw-sticky">
-        <ul className="fw-list wrap">
+    <section className="fw fw--static section" ref={root} data-theme="dark" aria-label="Charge. Dine. Discover. Experience.">
+      <div className="wrap">
+        <ul className="fw-grid">
           {words.map((x, i) => (
-            <li className={`fw-item ${prefersReducedMotion() ? 'is-on' : ''}`} key={x.w}>
+            <li className="fw-card card" key={x.w}>
               <span className="fw-no">0{i + 1}</span>
-              <span className="fw-word">{x.w}</span>
-              <span className="fw-desc">{x.d}</span>
+              <h2 className="fw-word">{x.w}</h2>
+              <p className="fw-desc">{x.d}</p>
             </li>
           ))}
         </ul>
@@ -310,7 +306,7 @@ function Compare({ onPropose }) {
         </header>
         <div className="fc-grid">
           {T.map((t, ti) => (
-            <div className={`fc-col fc-col--${t.id} fc-col--${t.color}`} key={t.id}>
+            <div id={t.id} className={`fc-col fc-col--${t.id} fc-col--${t.color}`} key={t.id}>
               <div className="fc-top">
                 <span className="fc-format">{t.format}</span>
                 <h3>{t.name}</h3>
@@ -458,7 +454,6 @@ export default function FranchisePage() {
         </div>
       </PageHero>
       <Words />
-      <TierBuilder onPropose={propose} />
       <Compare onPropose={propose} />
       <Models onPick={go} />
       <Path />
